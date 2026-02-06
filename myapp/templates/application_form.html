@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Student Application</title>
+    <style>
+      .errorlist {
+        color: red;
+        font-size: 13px;
+      }
+      .field-error input,
+      .field-error select {
+        border-color: red;
+      }
+      .success {
+        color: green;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+      }
+
+      .form-container {
+        display: flex;
+        gap: 40px;
+      }
+
+      .form-section {
+        flex: 1;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 6px;
+        font-size: 14px;
+      }
+
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        margin-top: 20px;
+      }
+
+      /* General form styling */
+      form {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Form header */
+      form h1 {
+        color: #333;
+        font-size: 24px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      /* Success message */
+      .success-message {
+        color: green;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      /* Form fields container */
+      .form-row {
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: 15px;
+      }
+
+      /* Field pairs (like First Name/Last Name) */
+      .field-pair {
+        display: flex;
+        width: 100%;
+        gap: 20px;
+      }
+
+      .field-pair > div {
+        flex: 1;
+      }
+
+      /* Label styling */
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #555;
+      }
+
+      /* Required field asterisk */
+      label::after {
+        content: " *";
+        color: red;
+      }
+
+      /* Input field styling */
+      input[type="text"],
+      input[type="date"],
+      select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-size: 16px;
+      }
+
+      /* Date input specific styling */
+      input[type="date"] {
+        padding: 9px;
+      }
+
+      /* Radio button styling */
+      .radio-group {
+        margin-top: 5px;
+      }
+
+      .radio-group label {
+        display: inline-block;
+        font-weight: normal;
+        margin-right: 15px;
+      }
+
+      .radio-group label::after {
+        content: "";
+      }
+
+      /* Submit button */
+      input[type="submit"] {
+        background-color: #4caf50;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        display: block;
+        width: 100%;
+        margin-top: 20px;
+      }
+
+      input[type="submit"]:hover {
+        background-color: #45a049;
+      }
+
+      /* Horizontal line */
+      hr {
+        border: 0;
+        height: 1px;
+        background-color: #ddd;
+        margin: 20px 0;
+      }
+
+      /* Date format hint */
+      .date-hint {
+        font-size: 12px;
+        color: #888;
+        margin-top: 5px;
+      }
+
+      .form-container {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 20px;
+      }
+
+      .form-column {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .form-column div {
+        margin-bottom: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Student Application Form</h1>
+
+    {% if success %}
+    <div class="success">Form submitted successfully!</div>
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-container">
+        <div class="form-column">
+          {% for field in form.visible_fields|slice:":(form.visible_fields|length // 2)" %}
+          <div class="{% if field.errors %}field-error{% endif %}">
+            <label for="{{ field.id_for_label }}">{{ field.label }}:</label><br/>
+            {{ field }}<br />
+            {% for error in field.errors %}
+            <span class="errorlist">{{ error }}</span>
+            {% endfor %}
+          </div>
+           {% endfor %}
+        </div>
+        <div class="form-column">
+          {% for field in form.visible_fields|slice:"(form.visible_fields|length// 2):" %}
+          <div class="{% if field.errors %}field-error{% endif %}">
+            <label for="{{ field.id_for_label }}">{{ field.label }}:</label
+            ><br />
+            {{ field }}<br />
+            {% for error in field.errors %}
+            <span class="errorlist">{{ error }}</span>
+            {% endfor %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <button type="submit">Submit Application</button>
+    </form>
+  </body>
+</html>
